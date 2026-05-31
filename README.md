@@ -172,6 +172,12 @@ Get current rate limit information.
 | `LOG_LEVEL`                   | Log level                   | info            |
 | `RATE_LIMIT_WINDOW_MS`        | Rate limit window           | 900000 (15 min) |
 | `RATE_LIMIT_MAX_REQUESTS`     | Max requests per window     | 300             |
+| `GETXAPI_API_KEY`             | Optional GetXAPI read key   | Optional        |
+| `GETXAPI_BASE_URL`            | GetXAPI base URL            | https://api.getxapi.com |
+
+### Optional GetXAPI Read Backend
+
+When `GETXAPI_API_KEY` is set, search tools can route through GetXAPI's `advanced_search` endpoint instead of the Twitter API. Write tools continue to use the Twitter API credentials.
 
 ### Rate Limiting
 
