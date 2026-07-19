@@ -48,4 +48,6 @@ export interface RateLimitInfo {
   remaining: number;
   reset: number;
   limit: number;
-} 
+}
+
+export type TwitterApiBackend = 'twitter' | 'xquik';

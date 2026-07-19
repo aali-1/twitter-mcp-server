@@ -7,6 +7,7 @@ A Model Context Protocol (MCP) server for Twitter API with posting, searching, a
 - **Post Tweets**: Post new tweets with optional reply functionality
 - **Search Tweets**: Search for tweets using query strings
 - **Get Timelines**: Retrieve user timelines
+- **Optional Xquik Backend**: Use Xquik for search and timeline reads
 - **Rate Limiting**: Basic rate limiting for Twitter API calls
 - **TypeScript**: Full TypeScript support with strict type checking
 - **Testing**: Comprehensive test suite with Jest
@@ -46,6 +47,18 @@ TWITTER_ACCESS_TOKEN=your_twitter_access_token
 TWITTER_ACCESS_TOKEN_SECRET=your_twitter_access_token_secret
 TWITTER_BEARER_TOKEN=your_twitter_bearer_token
 ```
+
+To use Xquik for `search_tweets` and `get_timeline`, select the optional
+backend and set an Xquik API key:
+
+```env
+TWITTER_API_BACKEND=xquik
+XQUIK_API_KEY=your_xquik_api_key
+XQUIK_BASE_URL=https://xquik.com
+```
+
+`post_tweet` continues to require Twitter API credentials because it writes
+through the original Twitter API client.
 
 ## Usage
 
@@ -161,17 +174,20 @@ Get current rate limit information.
 
 ### Environment Variables
 
-| Variable                      | Description                 | Default         |
-| ----------------------------- | --------------------------- | --------------- |
-| `TWITTER_API_KEY`             | Twitter API Key             | Required        |
-| `TWITTER_API_SECRET`          | Twitter API Secret          | Required        |
-| `TWITTER_ACCESS_TOKEN`        | Twitter Access Token        | Required        |
-| `TWITTER_ACCESS_TOKEN_SECRET` | Twitter Access Token Secret | Required        |
-| `TWITTER_BEARER_TOKEN`        | Twitter Bearer Token        | Required        |
-| `NODE_ENV`                    | Environment                 | production      |
-| `LOG_LEVEL`                   | Log level                   | info            |
-| `RATE_LIMIT_WINDOW_MS`        | Rate limit window           | 900000 (15 min) |
-| `RATE_LIMIT_MAX_REQUESTS`     | Max requests per window     | 300             |
+| Variable                      | Description                 | Default           |
+| ----------------------------- | --------------------------- | ----------------- |
+| `TWITTER_API_KEY`             | Twitter API Key             | Required          |
+| `TWITTER_API_SECRET`          | Twitter API Secret          | Required          |
+| `TWITTER_ACCESS_TOKEN`        | Twitter Access Token        | Required          |
+| `TWITTER_ACCESS_TOKEN_SECRET` | Twitter Access Token Secret | Required          |
+| `TWITTER_BEARER_TOKEN`        | Twitter Bearer Token        | Required          |
+| `TWITTER_API_BACKEND`         | `twitter` or `xquik`        | twitter           |
+| `XQUIK_API_KEY`               | Xquik API key               | Optional          |
+| `XQUIK_BASE_URL`              | Xquik API base URL          | https://xquik.com |
+| `NODE_ENV`                    | Environment                 | production        |
+| `LOG_LEVEL`                   | Log level                   | info              |
+| `RATE_LIMIT_WINDOW_MS`        | Rate limit window           | 900000 (15 min)   |
+| `RATE_LIMIT_MAX_REQUESTS`     | Max requests per window     | 300               |
 
 ### Rate Limiting
 
@@ -262,3 +278,6 @@ The server includes comprehensive error handling:
 ## License
 
 MIT License
+
+Xquik is an independent third-party service. Not affiliated with X Corp.
+"Twitter" and "X" are trademarks of X Corp.
