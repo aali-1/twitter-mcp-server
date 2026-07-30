@@ -15,7 +15,8 @@ A Model Context Protocol (MCP) server for Twitter API with posting, searching, a
 ## Prerequisites
 
 - Node.js 18+
-- Twitter API credentials (API Key, API Secret, Access Token, Access Token Secret, Bearer Token)
+- Twitter credentials for the default backend and `post_tweet`
+- An Xquik API key for optional Xquik reads
 
 ## Installation
 
@@ -38,7 +39,7 @@ npm install
 cp env.example .env
 ```
 
-Edit `.env` with your Twitter API credentials:
+For the default Twitter backend, add your Twitter API credentials:
 
 ```env
 TWITTER_API_KEY=your_twitter_api_key
@@ -59,6 +60,9 @@ XQUIK_BASE_URL=https://xquik.com
 
 `post_tweet` continues to require Twitter API credentials because it writes
 through the original Twitter API client.
+
+Use HTTPS for remote custom base URLs. HTTP is accepted only for local
+development.
 
 ## Usage
 
@@ -120,7 +124,7 @@ Search for tweets using a query string.
 **Parameters:**
 
 - `query` (string, required): Search query for tweets
-- `max_results` (number, optional): Maximum number of results (default: 10)
+- `max_results` (integer, optional): Maximum results (1-100, default: 10)
 
 **Example:**
 
@@ -140,8 +144,8 @@ Get tweets from a user's timeline.
 
 **Parameters:**
 
-- `username` (string, required): Username to get timeline for
-- `max_results` (number, optional): Maximum number of results (default: 10)
+- `username` (string, required): 1-15 letters, numbers, or `_`; optional `@`
+- `max_results` (integer, optional): Maximum results (1-100, default: 10)
 
 **Example:**
 
@@ -174,20 +178,20 @@ Get current rate limit information.
 
 ### Environment Variables
 
-| Variable                      | Description                 | Default           |
-| ----------------------------- | --------------------------- | ----------------- |
-| `TWITTER_API_KEY`             | Twitter API Key             | Required          |
-| `TWITTER_API_SECRET`          | Twitter API Secret          | Required          |
-| `TWITTER_ACCESS_TOKEN`        | Twitter Access Token        | Required          |
-| `TWITTER_ACCESS_TOKEN_SECRET` | Twitter Access Token Secret | Required          |
-| `TWITTER_BEARER_TOKEN`        | Twitter Bearer Token        | Required          |
-| `TWITTER_API_BACKEND`         | `twitter` or `xquik`        | twitter           |
-| `XQUIK_API_KEY`               | Xquik API key               | Optional          |
-| `XQUIK_BASE_URL`              | Xquik API base URL          | https://xquik.com |
-| `NODE_ENV`                    | Environment                 | production        |
-| `LOG_LEVEL`                   | Log level                   | info              |
-| `RATE_LIMIT_WINDOW_MS`        | Rate limit window           | 900000 (15 min)   |
-| `RATE_LIMIT_MAX_REQUESTS`     | Max requests per window     | 300               |
+| Variable                      | Description                 | Default              |
+| ----------------------------- | --------------------------- | -------------------- |
+| `TWITTER_API_KEY`             | Twitter API Key             | Required for Twitter |
+| `TWITTER_API_SECRET`          | Twitter API Secret          | Required for Twitter |
+| `TWITTER_ACCESS_TOKEN`        | Twitter Access Token        | Required for Twitter |
+| `TWITTER_ACCESS_TOKEN_SECRET` | Twitter Access Token Secret | Required for Twitter |
+| `TWITTER_BEARER_TOKEN`        | Twitter Bearer Token        | Required for Twitter |
+| `TWITTER_API_BACKEND`         | `twitter` or `xquik`        | twitter              |
+| `XQUIK_API_KEY`               | Xquik API key               | Required for Xquik   |
+| `XQUIK_BASE_URL`              | Xquik API base URL          | https://xquik.com    |
+| `NODE_ENV`                    | Environment                 | production           |
+| `LOG_LEVEL`                   | Log level                   | info                 |
+| `RATE_LIMIT_WINDOW_MS`        | Rate limit window           | 900000 (15 min)      |
+| `RATE_LIMIT_MAX_REQUESTS`     | Max requests per window     | 300                  |
 
 ### Rate Limiting
 
@@ -205,10 +209,12 @@ src/
 ├── logger.ts          # Logging utilities
 ├── server.ts          # MCP server implementation
 ├── twitter.ts         # Twitter API service
+├── xquikClient.ts     # Optional Xquik read client
 ├── types.ts           # TypeScript type definitions
 ├── index.ts           # Main entry point
 └── test/              # Test files
     ├── basic.test.ts
+    ├── xquikClient.test.ts
     └── twitter.test.ts
 ```
 
@@ -264,6 +270,9 @@ The server includes comprehensive error handling:
 
 - Environment variable validation
 - Input validation
+- Bounded Xquik requests
+- Sanitized upstream errors
+- Untrusted-content tool warnings
 - Error handling without information leakage
 - Secure credential management
 

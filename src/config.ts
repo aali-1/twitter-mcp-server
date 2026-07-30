@@ -23,7 +23,9 @@ const envSchema = Joi.object({
     .valid('twitter', 'xquik')
     .default('twitter'),
   XQUIK_API_KEY: Joi.string().allow('').optional(),
-  XQUIK_BASE_URL: Joi.string().uri().optional(),
+  XQUIK_BASE_URL: Joi.string()
+    .uri({ scheme: ['http', 'https'] })
+    .optional(),
 
   // Server Configuration
   NODE_ENV: Joi.string()
