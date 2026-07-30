@@ -1,9 +1,6 @@
 module.exports = {
   parser: '@typescript-eslint/parser',
-  extends: [
-    'eslint:recommended',
-    '@typescript-eslint/recommended',
-  ],
+  extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended'],
   plugins: ['@typescript-eslint'],
   env: {
     node: true,
@@ -22,4 +19,4 @@ module.exports = {
     'no-console': 'off',
   },
   ignorePatterns: ['dist/', 'node_modules/'],
-}; 
+};

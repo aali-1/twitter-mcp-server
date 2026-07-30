@@ -13,6 +13,7 @@ const logger = winston.createLogger({
   defaultMeta: { service: 'twitter-mcp-server' },
   transports: [
     new winston.transports.Console({
+      stderrLevels: Object.keys(winston.config.npm.levels),
       format: winston.format.combine(
         winston.format.colorize(),
         winston.format.simple()
@@ -21,4 +22,4 @@ const logger = winston.createLogger({
   ],
 });
 
-export default logger; 
+export default logger;
